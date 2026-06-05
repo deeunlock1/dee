@@ -21,7 +21,25 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'role',
     ];
+    /**
+     * Check if user has a specific role
+     */
+    public function hasRole($role)
+    {
+        return strtolower($this->role) === strtolower($role);
+    }
+
+    public function student()
+    {
+        return $this->hasOne(Student::class);
+    }
+
+    public function workHours()
+    {
+        return $this->hasMany(\App\Models\WorkHour::class);
+    }
 
     /**
      * The attributes that should be hidden for serialization.
